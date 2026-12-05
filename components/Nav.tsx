@@ -132,13 +132,16 @@ export default function Nav() {
           className="flex items-center gap-2.5"
           aria-label="Lasan Mart home"
         >
+          {/* The Play Store icon: square, with rounded corners. Served as
+              is (176px, 4× its size), as re-compressing blurs the letters */}
           <Image
-            src="/brand/mark.png"
+            src="/brand/lasan-mart-icon.png"
             alt=""
-            width={40}
-            height={40}
+            width={44}
+            height={44}
+            unoptimized
             preload
-            className="w-10 h-10 transition-transform duration-300 hover:-rotate-6"
+            className="w-10 h-10 md:w-11 md:h-11 rounded-[24%] shadow-[0_4px_12px_rgba(90,3,174,0.25)] transition-transform duration-300 hover:-rotate-6"
           />
           <span className="display-md text-[15px] sm:text-[16px] tracking-[0.14em] whitespace-nowrap">
             LASAN MART
