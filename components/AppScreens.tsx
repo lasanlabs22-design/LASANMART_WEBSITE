@@ -1,14 +1,14 @@
+import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
   BatteryFull,
   Bell,
-  Camera,
   Check,
-  CircleCheckBig,
+  ChevronDown,
   CirclePlay,
-  Clapperboard,
-  Code,
+  CircleCheckBig,
+  Dot,
   Eye,
   FileText,
   Flag,
@@ -18,17 +18,15 @@ import {
   ImagePlus,
   Laptop,
   LayoutGrid,
-  Lightbulb,
   MapPin,
   Phone,
   Plus,
-  Scissors,
   Search,
   Share2,
   Signal,
   Store,
-  TrendingUp,
   User,
+  UserCheck,
   UserRound,
   UserStar,
   Utensils,
@@ -37,14 +35,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import LoopVideo from "./LoopVideo";
-import { SERVICE_ICONS } from "./ServiceLists";
 import { ONLINE_SERVICES, OFFLINE_SERVICES } from "@/lib/site";
 import { BUSINESS_IDEAS } from "@/lib/businessIdeas";
 
 /*
- * Lasan Mart screens, drawn from the app's source at its own sizes
- * (16px gutters, 60px service tiles, Bricolage + Jakarta) and colours
- * (theme/colors.ts). Each one fills a 360×760 .device-ui box.
+ * Lasan Mart screens, drawn from the app's source (v4.0.0) at its own
+ * sizes and colours (theme/colors.ts), with the app's own artwork from
+ * public/app. Each one fills a 360×760 .device-ui box.
  */
 
 const P = "#5F259F";
@@ -53,15 +50,56 @@ const TEXT = "#1A1A1A";
 const LIGHT = "#767676";
 const BORDER = "#E0E0E0";
 const SURFACE = "#F5F5F5";
+const GOLD = "#FFD166";
+const DEEP = "#2E1065";
 
 const tint = (c: string, pct: number) =>
   `color-mix(in srgb, ${c} ${pct}%, transparent)`;
 
-function StatusBar({ dark = false }: { dark?: boolean }) {
+/** The app's artwork, already sized for these screens */
+function Art({
+  src,
+  w,
+  h,
+  className,
+  style,
+}: {
+  src: string;
+  w: number;
+  h: number;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <Image
+      src={`/app/${src}.webp`}
+      width={w}
+      height={h}
+      alt=""
+      unoptimized
+      draggable={false}
+      className={className}
+      style={style}
+    />
+  );
+}
+
+/* "Website & CRM" -> "website-crm", the artwork's file name */
+const artName = (label: string) =>
+  label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/**
+ * purple: under the app's purple page headers (HeaderInset)
+ * dark: over full-screen video. light: a plain white screen.
+ */
+function StatusBar({ tone = "light" }: { tone?: "light" | "purple" | "dark" }) {
   return (
     <div
       className="relative h-[38px] flex items-center justify-between px-6 text-[13px] font-semibold"
-      style={{ color: dark ? "#fff" : TEXT }}
+      style={{
+        color: tone === "light" ? TEXT : "#fff",
+        background: tone === "purple" ? P : undefined,
+      }}
     >
       <span>12:13</span>
       <span className="absolute left-1/2 top-[10px] -translate-x-1/2 w-[18px] h-[18px] rounded-full bg-black" />
@@ -74,32 +112,29 @@ function StatusBar({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** Back button, title, spacer — the header most inner screens share */
+/** The purple page header: back button, title, spacer or action */
 function Header({ title, right }: { title: string; right?: LucideIcon }) {
   const Right = right;
   return (
-    <div
-      className="flex items-center justify-between px-3.5 py-2.5 border-b"
-      style={{ borderColor: BORDER }}
-    >
-      <span
-        className="w-[38px] h-[38px] rounded-xl flex items-center justify-center"
-        style={{ background: SURFACE }}
+    <>
+      <StatusBar tone="purple" />
+      <div
+        className="flex items-center justify-between px-3.5 py-2.5 text-white"
+        style={{ background: P }}
       >
-        <ArrowLeft size={20} />
-      </span>
-      <span className="display-md text-[17px]">{title}</span>
-      {Right ? (
-        <span
-          className="w-[38px] h-[38px] rounded-xl flex items-center justify-center"
-          style={{ background: SURFACE }}
-        >
-          <Right size={19} />
+        <span className="w-[38px] h-[38px] rounded-xl flex items-center justify-center bg-white/16">
+          <ArrowLeft size={20} />
         </span>
-      ) : (
-        <span className="w-[38px]" />
-      )}
-    </div>
+        <span className="display-md text-[17px]">{title}</span>
+        {Right ? (
+          <span className="w-[38px] h-[38px] rounded-xl flex items-center justify-center bg-white/16">
+            <Right size={19} />
+          </span>
+        ) : (
+          <span className="w-[38px]" />
+        )}
+      </div>
+    </>
   );
 }
 
@@ -116,44 +151,62 @@ function GroupTitle({ children }: { children: React.ReactNode }) {
 
 /* ---------- Home ---------- */
 
-function SectionHeading({ title }: { title: string }) {
+function SectionHeading({ title, sub }: { title: string; sub: string }) {
   return (
-    <div className="flex items-center gap-2.5 px-4 mb-3.5">
-      <span className="w-1 h-5 rounded-sm" style={{ background: P }} />
-      <span className="display text-[21px] leading-none">{title}</span>
+    <div className="flex items-center justify-between px-4 mb-3.5">
+      <div className="flex items-center gap-2.5">
+        <span className="w-1 h-5 rounded-sm" style={{ background: P }} />
+        <span>
+          <span className="block display text-[21px] leading-none">{title}</span>
+          <span className="block text-[12px] mt-1" style={{ color: LIGHT }}>
+            {sub}
+          </span>
+        </span>
+      </div>
+      <span className="text-[13px] font-bold" style={{ color: P }}>
+        View all ›
+      </span>
     </div>
   );
 }
 
-function ServiceTile({ label }: { label: string }) {
-  const [Icon, c] = SERVICE_ICONS[label];
+/** Artwork standing on its own, no tile, as in CategoryCarousal */
+function ServiceArt({ label }: { label: string }) {
   return (
-    <span className="w-[76px] h-[96px] flex flex-col items-center">
-      <span
-        className="w-[60px] h-[60px] rounded-[18px] border flex items-center justify-center mb-2"
-        style={{ background: tint(c, 12), borderColor: tint(c, 22), color: c }}
-      >
-        <Icon size={26} strokeWidth={1.9} />
-      </span>
-      <span className="text-[11px] font-bold leading-[14px] text-center">
+    <span className="w-[70px] h-[98px] flex flex-col items-center">
+      <Art
+        src={`services/${artName(label)}`}
+        w={64}
+        h={64}
+        className="w-16 h-16 object-contain mb-[5px]"
+      />
+      <span className="h-[28px] text-[10.5px] font-bold leading-[14px] text-center">
         {label}
       </span>
     </span>
   );
 }
 
-/** Two rows of tiles, scrolling sideways — the fifth column runs off the edge */
-function ServiceRow({ title, items }: { title: string; items: string[] }) {
+/** Two rows of artwork, scrolling sideways — the fifth column peeks */
+function ServiceRow({
+  title,
+  sub,
+  items,
+}: {
+  title: string;
+  sub: string;
+  items: string[];
+}) {
   const cols: string[][] = [];
   for (let i = 0; i < 10; i += 2) cols.push(items.slice(i, i + 2));
   return (
     <div className="mt-[22px]">
-      <SectionHeading title={title} />
-      <div className="flex gap-2.5 px-4 overflow-hidden">
+      <SectionHeading title={title} sub={sub} />
+      <div className="flex gap-1.5 px-4 overflow-hidden">
         {cols.map((col) => (
-          <div key={col[0]} className="flex flex-col gap-3.5 shrink-0">
+          <div key={col[0]} className="flex flex-col gap-2.5 shrink-0">
             {col.map((label) => (
-              <ServiceTile key={label} label={label} />
+              <ServiceArt key={label} label={label} />
             ))}
           </div>
         ))}
@@ -213,34 +266,68 @@ function TabItem({ icon: Icon, label, on }: { icon: LucideIcon; label: string; o
 export function HomeScreen() {
   return (
     <div className="device-ui bg-white">
-      <StatusBar />
+      <StatusBar tone="purple" />
 
-      {/* HomeHeader: business location, search, notifications */}
-      <div className="flex items-center gap-2 px-4 py-2.5">
-        <span
-          className="flex items-center gap-1 rounded-[10px] px-2.5 h-[42px] text-[12px] font-medium"
-          style={{ background: SURFACE }}
-        >
-          <MapPin size={16} color={P} fill={tint(P, 25)} strokeWidth={2.2} />
+      {/* HomeHeader: purple, with the search bar left white */}
+      <div className="flex items-center gap-2 px-4 py-2.5" style={{ background: P }}>
+        <span className="flex items-center gap-[3px] rounded-[10px] px-2.5 h-[42px] text-[12px] font-medium text-white bg-white/16">
+          <MapPin size={16} fill="#fff" color={P} strokeWidth={2} />
           Tirupati
+          <ChevronDown size={14} className="text-white/80" />
         </span>
         <span
-          className="flex-1 flex items-center gap-2 rounded-[10px] px-3 h-[42px] text-[14px] font-medium"
-          style={{ background: SURFACE, color: LIGHT }}
+          className="flex-1 flex items-center gap-2 rounded-[10px] px-3 h-[42px] text-[14px] font-medium bg-white"
+          style={{ color: LIGHT }}
         >
           <Search size={18} />
           Search...
         </span>
-        <span
-          className="relative w-[42px] h-[42px] rounded-[10px] flex items-center justify-center"
-          style={{ background: SURFACE }}
-        >
+        <span className="relative w-[42px] h-[42px] rounded-[10px] flex items-center justify-center text-white bg-white/16">
           <Bell size={23} strokeWidth={1.8} />
           <span
-            className="absolute top-[5px] right-[5px] min-w-[17px] h-[17px] px-1 rounded-full border-2 text-white text-[9.5px] font-bold flex items-center justify-center"
-            style={{ background: P, borderColor: SURFACE }}
+            className="absolute top-[5px] right-[5px] min-w-[17px] h-[17px] px-1 rounded-full border-2 text-[9.5px] font-bold flex items-center justify-center"
+            style={{ background: GOLD, borderColor: P, color: DEEP }}
           >
             2
+          </span>
+        </span>
+      </div>
+
+      {/* HomeGreeting */}
+      <div
+        className="relative overflow-hidden mx-4 mt-4 py-4 pl-[18px] pr-4 rounded-[22px] border flex items-center gap-3"
+        style={{
+          background: "linear-gradient(135deg, #EFE6FC, #FBF8FF)",
+          borderColor: "rgba(95,37,159,0.10)",
+        }}
+      >
+        <span className="absolute -right-10 -top-[50px] w-40 h-40 rounded-full bg-[rgba(95,37,159,0.08)]" />
+        <span className="absolute right-[50px] -bottom-[46px] w-[90px] h-[90px] rounded-full bg-[rgba(232,174,0,0.10)]" />
+        <span className="relative flex-1">
+          <span
+            className="block text-[10.5px] font-bold tracking-[0.13em] opacity-75"
+            style={{ color: P }}
+          >
+            GOOD AFTERNOON
+          </span>
+          <span className="block display text-[22px] leading-[28px] mt-0.5">
+            Hey, Ravi! 👋
+          </span>
+          <span className="block text-[12.5px] leading-[17px] mt-0.5" style={{ color: LIGHT }}>
+            Explore our services and grow your business
+          </span>
+        </span>
+        <span
+          className="relative w-[60px] h-[60px] rounded-full p-[2.5px] shrink-0"
+          style={{ background: "linear-gradient(135deg, #FFE29A, #E8AE00)" }}
+        >
+          <span className="block w-full h-full rounded-full bg-white p-[2.5px]">
+            <span
+              className="w-full h-full rounded-full flex items-center justify-center text-white text-[17px] font-bold"
+              style={{ background: P }}
+            >
+              RK
+            </span>
           </span>
         </span>
       </div>
@@ -248,39 +335,56 @@ export function HomeScreen() {
       {/* BusinessIdeasBanner */}
       <div className="mt-6 px-4">
         <div
-          className="relative overflow-hidden rounded-[20px] min-h-[92px] px-4 py-3 flex items-center shadow-[0_6px_12px_rgba(0,0,0,0.18)]"
-          style={{ background: "linear-gradient(135deg, #4C1D95, #2E1065)" }}
+          className="relative overflow-hidden rounded-[20px] min-h-[126px] px-4 py-3.5 flex items-center shadow-[0_6px_12px_rgba(0,0,0,0.18)]"
+          style={{ background: "#3B0A78" }}
         >
-          <span className="absolute -top-[50px] -right-[30px] w-[130px] h-[130px] rounded-full bg-[rgba(255,209,102,0.14)]" />
+          <Art
+            src="business-ideas"
+            w={328}
+            h={126}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
           <span
-            className="w-[50px] h-[50px] rounded-2xl border flex items-center justify-center mr-3.5 shrink-0"
+            className="absolute inset-0"
             style={{
-              background: "rgba(255,209,102,0.16)",
-              borderColor: "rgba(255,209,102,0.3)",
-              color: "#FFD166",
+              background:
+                "linear-gradient(90deg, rgba(46,16,101,0.85), rgba(46,16,101,0) 65%)",
             }}
-          >
-            <Lightbulb size={24} />
-          </span>
-          <span className="flex-1">
-            <span className="inline-block rounded-[5px] px-1.5 py-0.5 text-[8px] font-bold tracking-[0.1em] text-[#FFD166] bg-[rgba(255,209,102,0.22)] mb-1">
-              FREE
+          />
+          <span className="relative w-[56%]">
+            <span
+              className="inline-block rounded-[5px] px-1.5 py-0.5 text-[8px] font-bold tracking-[0.1em] mb-1.5"
+              style={{ color: GOLD, background: "rgba(255,209,102,0.22)" }}
+            >
+              FREE · 20+ SECTORS
             </span>
-            <span className="block display text-[17px] text-white">
+            <span className="block display text-[19px] text-white mb-[3px]">
               Business Ideas
             </span>
-            <span className="block text-[12px] text-white/70 mt-0.5">
-              What works for your sector — pick yours
+            <span className="block text-[12px] leading-4 text-white/78">
+              See what&apos;s working for businesses like yours
             </span>
-          </span>
-          <span className="w-[34px] h-[34px] rounded-full bg-[#FFD166] text-[#2E1065] flex items-center justify-center ml-2.5">
-            <ArrowRight size={17} />
+            <span
+              className="mt-2.5 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11.5px] font-bold"
+              style={{ background: GOLD, color: DEEP }}
+            >
+              Explore ideas
+              <ArrowRight size={14} />
+            </span>
           </span>
         </div>
       </div>
 
-      <ServiceRow title="Online Marketing" items={ONLINE_SERVICES} />
-      <ServiceRow title="Offline Marketing" items={OFFLINE_SERVICES} />
+      <ServiceRow
+        title="Online Marketing"
+        sub="Get found, followed and chosen online"
+        items={ONLINE_SERVICES}
+      />
+      <ServiceRow
+        title="Offline Marketing"
+        sub="Be seen on every street and screen"
+        items={OFFLINE_SERVICES}
+      />
 
       <TabBar active="Home" />
     </div>
@@ -302,7 +406,6 @@ export function IdeasScreen() {
   ];
   return (
     <div className="device-ui bg-white">
-      <StatusBar />
       <Header title="Business Ideas" />
       <div className="p-4">
         <div className="flex flex-wrap gap-2">
@@ -393,84 +496,185 @@ export function IdeasScreen() {
 
 /* ---------- Hire a Freelancer ---------- */
 
-const FREELANCERS: [LucideIcon, string, string, string, boolean][] = [
-  [Camera, "Photography", "Products, interiors, food, events", "#3A86FF", true],
-  [Clapperboard, "Videography", "Shoots, coverage, reels, ads", "#C13584", false],
-  [Scissors, "Video Editing", "Cutting, colour, subtitles, reels", "#7B3FC4", true],
-  [TrendingUp, "Digital Marketing", "Social media, ads, content, SEO", "#0EA97A", false],
-  [Code, "Software Development", "Websites, apps, tools, automation", "#FF6B35", false],
+type Freelancer = {
+  id: string;
+  label: string;
+  blurb: string;
+  c: string;
+  price?: string;
+  asks: string[];
+};
+
+/** freelancerServices.ts, in the app's order */
+const FREELANCERS: Freelancer[] = [
+  { id: "iphone-photography", label: "iPhone Photography", blurb: "Quick, sharp phone shoots", c: "#3A86FF", price: "₹1,999 · 1 hr", asks: ["What needs shooting?", "Roughly how many photos?"] },
+  { id: "camera-videography", label: "Camera & Videography", blurb: "Pro photo and video shoots", c: "#C13584", price: "₹4,999 · 4 hrs", asks: ["Photos, video or both?", "Where is the shoot, and how long?"] },
+  { id: "drone", label: "Cinematic Drone Photo & Video", blurb: "Aerial photos and video", c: "#0891B2", price: "₹6,999 · 4 hrs", asks: ["Where should we fly?", "Photos, video or both?"] },
+  { id: "video-editing", label: "Video Editing", blurb: "Cutting, colour, subtitles", c: "#7B3FC4", asks: ["Do you have the footage already?", "What format do you need?"] },
+  { id: "creatives-brochures", label: "Creatives & Brochures", blurb: "Posts, flyers, brochures", c: "#E8AE00", asks: ["What do you need designed?", "For print, online or both?"] },
+  { id: "theatre-ads", label: "Theatre Ads", blurb: "Your ad on cinema screens", c: "#E63946", asks: ["Which city or theatres?", "Do you already have the ad video?"] },
+  { id: "software-development", label: "Software Development", blurb: "Websites, apps, automation", c: "#FF6B35", asks: ["What should it do?", "Website, app, or something else?"] },
 ];
 
+/* Picked in this order; the details panel hangs under the last one's row */
+const PICKED = ["iphone-photography", "drone"];
+
+/* The grid fits the screen in the app: (664 − intro − padding) ÷ 4 rows */
+const BOX_W = 159;
+const BOX_H = 126;
+const BOX_BLACK = "#0E0E12";
+
+function BoxTick({ on, c }: { on: boolean; c: string }) {
+  return (
+    <span
+      className="absolute top-3 right-3 w-[22px] h-[22px] rounded-full border-[1.5px] flex items-center justify-center text-white"
+      style={{
+        borderColor: on ? c : "rgba(255,255,255,0.7)",
+        background: on ? c : "transparent",
+      }}
+    >
+      {on && <Check size={13} strokeWidth={3} />}
+    </span>
+  );
+}
+
+function FreelancerBox({ s }: { s: Freelancer }) {
+  const on = PICKED.includes(s.id);
+  const artH = BOX_H - 54;
+  return (
+    <div
+      className="relative rounded-[18px] border-2 overflow-hidden flex flex-col"
+      style={{
+        width: BOX_W,
+        height: BOX_H,
+        background: BOX_BLACK,
+        borderColor: on ? s.c : "transparent",
+      }}
+    >
+      <div className="relative flex justify-center overflow-hidden" style={{ height: artH }}>
+        <Art src={`freelancers/${s.id}`} w={108} h={artH} className="h-full w-auto object-contain" />
+        <span
+          className="absolute inset-0"
+          style={{
+            background: `linear-gradient(180deg, rgba(14,14,18,0) 60%, ${BOX_BLACK})`,
+          }}
+        />
+      </div>
+      <div className="flex-1 flex flex-col justify-center px-[11px] pb-1.5">
+        <span className="display text-[13.5px] leading-[17px] text-white line-clamp-2">
+          {s.label}
+        </span>
+        <span className="text-[11px] leading-[14px] text-white/75 mt-0.5 truncate">
+          {s.blurb}
+        </span>
+      </div>
+      <BoxTick on={on} c={s.c} />
+    </div>
+  );
+}
+
+function FreelancerBanner({ s }: { s: Freelancer }) {
+  const on = PICKED.includes(s.id);
+  return (
+    <div
+      className="relative rounded-[18px] border-2 overflow-hidden flex items-center w-full"
+      style={{ height: BOX_H, background: BOX_BLACK, borderColor: on ? s.c : "transparent" }}
+    >
+      <Art
+        src={`freelancers/${s.id}`}
+        w={Math.round((BOX_H * 1100) / 472)}
+        h={BOX_H}
+        className="absolute top-0 right-0 h-full w-auto max-w-none"
+      />
+      <span
+        className="absolute inset-0"
+        style={{
+          background: "linear-gradient(90deg, rgba(14,14,18,0.85), rgba(14,14,18,0) 60%)",
+        }}
+      />
+      <span className="relative w-[48%] px-4">
+        <span className="block display text-[17px] leading-[21px] text-white">{s.label}</span>
+        <span className="block text-[12px] leading-4 text-white/78 mt-1">{s.blurb}</span>
+      </span>
+      <BoxTick on={on} c={s.c} />
+    </div>
+  );
+}
+
+function FreelancerPanel() {
+  const chosen = FREELANCERS.filter((s) => PICKED.includes(s.id));
+  const anchor = chosen.find((s) => s.id === PICKED[PICKED.length - 1])!;
+  return (
+    <div className="rounded-[20px] border-2 bg-white pt-3.5 px-3.5 pb-4" style={{ borderColor: anchor.c }}>
+      <div className="space-y-2 mb-3 px-0.5">
+        {chosen
+          .filter((s) => s.price)
+          .map((s) => (
+            <div key={s.id} className="flex items-center justify-between gap-2.5">
+              <span className="flex-1 truncate text-[14px] font-bold">{s.label}</span>
+              <span className="display text-[16px]" style={{ color: s.c }}>
+                {s.price}
+              </span>
+            </div>
+          ))}
+      </div>
+      <div className="rounded-[14px] p-3.5" style={{ background: SURFACE }}>
+        <p
+          className="text-[11px] font-bold uppercase tracking-[0.07em] mb-2"
+          style={{ color: LIGHT }}
+        >
+          Worth telling us
+        </p>
+        {chosen.flatMap((s) =>
+          s.asks.map((a) => (
+            <p key={a + s.id} className="flex items-center text-[13px] leading-[18px]">
+              <Dot size={18} color={LIGHT} className="shrink-0" />
+              {a}
+            </p>
+          )),
+        )}
+      </div>
+      <p className="text-[13px] font-bold mt-[18px] mb-2.5">
+        What do you need? <span className="font-medium" style={{ color: LIGHT }}>(optional)</span>
+      </p>
+      <p className="text-[12px] leading-[17px] -mt-1.5 mb-2.5" style={{ color: LIGHT }}>
+        Not sure yet? Leave it blank — our team will work it out with you.
+      </p>
+      <div
+        className="h-[120px] rounded-[14px] border-[1.5px] px-3.5 py-[13px] text-[15px] leading-[21px]"
+        style={{ background: SURFACE, borderColor: BORDER, color: LIGHT }}
+      >
+        Tell us about the work — the more detail, the better the quote
+      </div>
+    </div>
+  );
+}
+
 export function TalentScreen() {
+  const rows: Freelancer[][] = [];
+  for (let i = 0; i < FREELANCERS.length; i += 2) rows.push(FREELANCERS.slice(i, i + 2));
+  const anchorId = PICKED[PICKED.length - 1];
   return (
     <div className="device-ui bg-white">
-      <StatusBar />
       <Header title="Hire a Freelancer" />
       <div className="p-4">
-        <p className="text-[13px] leading-[19px] mb-4" style={{ color: LIGHT }}>
+        <p className="text-[13.5px] leading-5 mb-3.5" style={{ color: LIGHT }}>
           Pick what you need — more than one is fine. Our team finds the right
           person and comes back with a quote.
         </p>
-        <div className="grid grid-cols-2 gap-2.5">
-          {FREELANCERS.map(([Icon, label, blurb, c, on], i) => (
-            <div
-              key={label}
-              className={`relative rounded-2xl border-[1.5px] p-3 ${i === 4 ? "col-span-2" : ""}`}
-              style={{
-                borderColor: on ? c : BORDER,
-                background: on ? tint(c, 6) : "#fff",
-              }}
-            >
-              <span
-                className="w-10 h-10 rounded-xl flex items-center justify-center"
-                style={{ background: on ? c : tint(c, 10), color: on ? "#fff" : c }}
-              >
-                <Icon size={20} />
-              </span>
-              <span
-                className="block text-[13.5px] font-bold mt-2.5"
-                style={{ color: on ? c : TEXT }}
-              >
-                {label}
-              </span>
-              <span
-                className="block text-[11px] leading-[15px] mt-0.5"
-                style={{ color: LIGHT }}
-              >
-                {blurb}
-              </span>
-              {on && (
-                <span
-                  className="absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center text-white"
-                  style={{ background: c }}
-                >
-                  <Check size={11} strokeWidth={3.2} />
-                </span>
-              )}
+        <div className="flex flex-col gap-2.5">
+          {rows.map((row) => (
+            <div key={row[0].id} className="contents">
+              <div className="flex gap-2.5">
+                {row.length === 1 ? (
+                  <FreelancerBanner s={row[0]} />
+                ) : (
+                  row.map((s) => <FreelancerBox key={s.id} s={s} />)
+                )}
+              </div>
+              {row.some((s) => s.id === anchorId) && <FreelancerPanel />}
             </div>
           ))}
-        </div>
-
-        <div className="mt-4 rounded-[14px] p-3.5" style={{ background: SURFACE }}>
-          <p
-            className="text-[11px] font-bold uppercase tracking-[0.07em] mb-1.5"
-            style={{ color: LIGHT }}
-          >
-            Worth telling us
-          </p>
-          {["What needs shooting?", "Do you have the footage already?"].map((a) => (
-            <p key={a} className="text-[13px] leading-[22px]">
-              · {a}
-            </p>
-          ))}
-        </div>
-
-        <div
-          className="mt-5 h-[54px] rounded-[14px] flex items-center justify-center gap-2 text-white text-[15px] font-bold"
-          style={{ background: P, boxShadow: `0 8px 18px ${tint(P, 35)}` }}
-        >
-          Send Request
-          <ArrowRight size={17} />
         </div>
       </div>
     </div>
@@ -490,7 +694,7 @@ export function VibesScreen({ active = true }: { active?: boolean }) {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/75" />
       <div className="relative">
-        <StatusBar dark />
+        <StatusBar tone="dark" />
       </div>
 
       <span className="absolute top-[52px] left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-[20px] px-3 py-1.5 bg-black/35">
@@ -549,7 +753,6 @@ export function QuoteScreen() {
   ];
   return (
     <div className="device-ui bg-white flex flex-col">
-      <StatusBar />
       <Header title="New Quotation" right={FileText} />
       <div className="flex-1 overflow-hidden p-4">
         <div
@@ -659,60 +862,129 @@ function WhatsAppGlyph() {
   );
 }
 
-/* ---------- Lasan Mart Hub: "Which one are you?" ---------- */
+function GoogleGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
+      <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
+    </svg>
+  );
+}
 
-const HUB_ROLES: [LucideIcon, string, string, string, string][] = [
-  [UserStar, "BRAND DEALS", "Influencer", "Instagram, YouTube, city pages", "linear-gradient(120deg,#B83A8A,#5B1A8C)"],
-  [Store, "CAMPAIGN ORDERS", "Vendor", "Hoardings, print, events, field teams", "linear-gradient(120deg,#169A72,#075B43)"],
-  [Laptop, "PAID GIGS", "Freelancer", "Photo, video, marketing, software development", "linear-gradient(120deg,#3B7BE8,#1E3F9E)"],
+/* ---------- Lasan Hub: "Which one are you?" ---------- */
+
+/* Lasan Hub's own theme (theme/colors.ts there), not Lasan Mart's */
+const HUB = {
+  text: "#16121F",
+  mid: "#5C5670",
+  light: "#6E6983",
+  border: "#E8E5EF",
+};
+
+/* AuthScreen.tsx and data/roles.ts in Lasan Hub, with Freelancer chosen */
+const HUB_ROLES: [LucideIcon, string, string, string, [string, string], string][] = [
+  [UserStar, "BRAND DEALS", "Influencer", "Instagram, YouTube, city pages", ["#B82E7C", "#561A86"], "#C13584"],
+  [Store, "CAMPAIGN ORDERS", "Vendor", "Hoardings, print, events, field teams", ["#0B8F68", "#04503A"], "#0EA97A"],
+  [Laptop, "PAID GIGS", "Freelancer", "Photo, video, marketing, software development", ["#2F6FE6", "#1B3A8F"], "#3A86FF"],
 ];
+const HUB_CHOSEN = 2;
+const HUB_ACCENT = HUB_ROLES[HUB_CHOSEN][5];
 
 export function HubScreen() {
   return (
-    <div className="device-ui bg-white flex flex-col">
+    <div className="device-ui bg-white flex flex-col" style={{ color: HUB.text }}>
       <StatusBar />
-      <div className="px-[26px] pt-12">
-        <p className="text-[12px] font-bold tracking-[0.24em]" style={{ color: LIGHT }}>
+      {/* The app scrolls here. A little tighter at the top than the app
+          (pt 40) so "Already registered?" clears the phone's corner; the
+          verify line below it sits under the fold, as on a real phone */}
+      <div className="flex-1 flex flex-col px-[19px] pt-6 pb-5">
+        <p
+          className="mx-[5px] mb-3 text-[11px] font-bold tracking-[0.22em]"
+          style={{ color: HUB.light }}
+        >
           ONE LAST THING
         </p>
-        <p className="display text-[40px] leading-[1.05] mt-4">
+        <p className="mx-[5px] mb-[26px] text-[34px] leading-[42px] font-bold tracking-[-0.03em]">
           Which one
           <br />
-          <span style={{ color: "#5B21B6" }}>are you?</span>
+          <span style={{ color: HUB_ACCENT }}>are you?</span>
         </p>
-      </div>
-      <div className="px-[26px] mt-8 space-y-4">
-        {HUB_ROLES.map(([Icon, tag, title, sub, bg], i) => (
-          <div
-            key={title}
-            className="relative overflow-hidden rounded-[22px] px-4 py-4 flex items-center gap-3.5 text-white shadow-[0_8px_18px_rgba(20,16,46,0.18)]"
-            style={{ background: bg }}
-          >
-            <span className="absolute -top-8 -right-8 w-[110px] h-[110px] rounded-full bg-white/10" />
-            <span className="w-[52px] h-[52px] rounded-2xl bg-white/20 border border-white/25 flex items-center justify-center shrink-0">
-              <Icon size={24} />
-            </span>
-            <span className="flex-1">
-              <span className="inline-block rounded-md bg-white/20 px-1.5 py-0.5 text-[9.5px] font-bold tracking-[0.1em]">
-                {tag}
-              </span>
-              <span className="block display-md text-[19px] mt-1">{title}</span>
-              <span className="block text-[12px] text-white/85 leading-snug">{sub}</span>
-            </span>
-            <span
-              className="w-7 h-7 rounded-full border-2 border-white/70 flex items-center justify-center shrink-0"
-              style={{ background: i === 2 ? "#fff" : "transparent", color: "#1E3F9E" }}
-            >
-              {i === 2 && <Check size={15} strokeWidth={3.2} />}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-auto px-[26px] pb-8">
-        <div className="h-[54px] rounded-2xl flex items-center justify-center text-white text-[16px] font-bold" style={{ background: "#5B21B6" }}>
-          Continue as Freelancer
+
+        <div className="space-y-2">
+          {HUB_ROLES.map(([Icon, tag, title, sub, [from, to], accent], i) => {
+            const on = i === HUB_CHOSEN;
+            return (
+              <div
+                key={title}
+                className="rounded-[25px] border-2 p-[3px]"
+                style={{
+                  borderColor: on ? accent : "transparent",
+                  opacity: on ? 1 : 0.5,
+                  transform: on ? "scale(1.02)" : undefined,
+                }}
+              >
+                <div
+                  className="relative overflow-hidden rounded-[20px] min-h-[96px] px-4 py-3.5 flex items-center text-white shadow-[0_6px_12px_rgba(0,0,0,0.18)]"
+                  style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
+                >
+                  <span className="absolute -top-[50px] -right-[30px] w-[130px] h-[130px] rounded-full bg-white/10" />
+                  <span className="absolute -top-[30px] -left-10 w-[70px] h-[200px] bg-white/5 rotate-[22deg]" />
+                  <span className="relative w-[50px] h-[50px] rounded-2xl bg-white/16 border border-white/28 flex items-center justify-center shrink-0 mr-3.5">
+                    <Icon size={24} />
+                  </span>
+                  <span className="relative flex-1">
+                    <span className="inline-block rounded-[5px] bg-white/16 px-1.5 py-0.5 mb-[5px] text-[9px] font-bold tracking-[0.09em] text-white/90">
+                      {tag}
+                    </span>
+                    <span className="block text-[17px] font-bold tracking-[-0.02em] mb-0.5">
+                      {title}
+                    </span>
+                    <span className="block text-[12px] leading-[17px] text-white/78">{sub}</span>
+                  </span>
+                  <span
+                    className="relative w-[30px] h-[30px] rounded-full border-2 flex items-center justify-center shrink-0 ml-2.5"
+                    style={{
+                      borderColor: on ? "#fff" : "rgba(255,255,255,0.55)",
+                      background: on ? "#fff" : "transparent",
+                      color: to,
+                    }}
+                  >
+                    {on && <Check size={17} strokeWidth={3} />}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <p className="text-center text-[12px] mt-4" style={{ color: LIGHT }}>
+
+        <span className="flex-1 min-h-3" />
+
+        <div
+          className="mx-[5px] min-h-[56px] rounded-[17px] flex items-center justify-center gap-2 text-white text-[16px] font-semibold"
+          style={{ background: HUB_ACCENT }}
+        >
+          Continue as Freelancer
+          <ArrowRight size={18} />
+        </div>
+        <div
+          className="mx-[5px] mt-2.5 min-h-[52px] rounded-[17px] border flex items-center justify-center gap-[9px] text-[14px] font-semibold"
+          style={{ borderColor: HUB.border }}
+        >
+          <GoogleGlyph />
+          Continue with Google
+        </div>
+        <p
+          className="min-h-[44px] flex items-center justify-center gap-[7px] text-[13px]"
+          style={{ color: HUB.mid }}
+        >
+          <UserCheck size={15} />
+          <span>
+            Already registered?{" "}
+            <span className="font-semibold" style={{ color: P }}>
+              Sign in
+            </span>
+          </span>
+        </p>
+        <p className="text-center text-[12px] mt-1" style={{ color: HUB.light }}>
           We&apos;ll verify your number before your profile goes live
         </p>
       </div>
@@ -722,9 +994,9 @@ export function HubScreen() {
 
 /** What each screen shows, for screen readers */
 export const SCREEN_LABELS = {
-  home: "Lasan Mart Home screen: Business Ideas banner, then Online and Offline Marketing service tiles",
+  home: "Lasan Mart Home screen: a greeting card, the Business Ideas banner, then Online and Offline Marketing services with their artwork",
   ideas: "Business Ideas screen showing the Restaurants & Cafes playbook",
-  talent: "Hire a Freelancer screen with Photography and Video Editing picked",
+  talent: "Hire a Freelancer screen with iPhone Photography and Cinematic Drone picked, showing their fixed prices",
   vibes: "Lasan Vibes, a full-screen short-video feed from local businesses",
   quote: "New Quotation screen with line items, 18% tax and a Generate & Share PDF button",
   hub: "Lasan Mart Hub sign-up asking whether you are an Influencer, Vendor or Freelancer",
