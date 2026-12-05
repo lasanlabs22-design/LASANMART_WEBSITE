@@ -691,11 +691,12 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center md:items-center justify-between gap-6">
             <div className="flex items-center gap-3">
               <Image
-                src="/brand/mark.png"
+                src="/brand/lasan-mart-icon.png"
                 alt=""
-                width={40}
-                height={40}
-                className="w-10 h-10"
+                width={44}
+                height={44}
+                unoptimized
+                className="w-11 h-11 rounded-[24%]"
               />
               <div className="text-center md:text-left leading-tight">
                 <p className="text-white text-[14px] tracking-[0.14em] font-semibold">

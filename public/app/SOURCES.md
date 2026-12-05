@@ -10,3 +10,7 @@ artwork changes, regenerate them from the new files and keep the names.
 | `services/*.webp` | `assets/services/online` and `assets/services/offline`, 128×128 |
 | `business-ideas.webp` | `assets/banners/business-ideas.jpg`, 720 wide |
 | `freelancers/*.webp` | `assets/freelancers`, 360 wide (software-development 640 wide) |
+
+The site's logo (`public/brand/lasan-mart-icon.png`) and tab icons (`app/icon.png`,
+`app/apple-icon.png`) are the Play Store icon, resized and uncropped:
+`C:\Users\AARON27\Desktop\Assets\LasanMart-icon-files\play-store-icon-512.png`.
