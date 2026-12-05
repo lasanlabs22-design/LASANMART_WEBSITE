@@ -291,10 +291,18 @@ function TabItem({ icon: Icon, label, on }: { icon: LucideIcon; label: string; o
 /**
  * scroll: how far the page has been scrolled under the fixed header, in
  * px. About 240 brings the Offline Marketing row into view.
+ * height: the screen's height at 360 wide, for phones taller than a real
+ * one (the one in the founder's photo is 834).
  */
-export function HomeScreen({ scroll = 0 }: { scroll?: number }) {
+export function HomeScreen({
+  scroll = 0,
+  height = 760,
+}: {
+  scroll?: number;
+  height?: number;
+}) {
   return (
-    <div className="device-ui bg-white">
+    <div className="device-ui bg-white" style={{ height }}>
       <div className="relative z-10">
       <PurpleTop>
       <StatusBar tone="purple" />
