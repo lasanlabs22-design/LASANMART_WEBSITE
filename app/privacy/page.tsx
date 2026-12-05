@@ -3,7 +3,7 @@ import { CONTACT } from "@/lib/site";
 import PoweredBy from "@/components/PoweredBy";
 
 export const metadata = {
-  title: "Privacy Policy — Lasan Mart",
+  title: "Privacy Policy | Lasan Mart",
   description:
     "How Lasan Mart and Lasan Mart Hub collect, use and protect your information.",
 };
@@ -90,7 +90,7 @@ export default function Privacy() {
                 "Your name, phone number and email address, so our team can contact you about a request",
                 "Your business name, description and sector, where you choose to provide them",
                 "Your Instagram and Facebook IDs, if you add them to your profile",
-                "Your business address, if you set one — either by typing it, or by using your location",
+                "Your business address, if you set one, either by typing it or by using your location",
                 "A profile photo and company logo, if you upload them",
                 "The content of your requests: what service you want, your budget range, timing and any description you write, including any creators or freelance skills you ask for",
                 "Your one-tap feedback on finished work, which only our team sees",

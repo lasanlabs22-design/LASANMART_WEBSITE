@@ -10,7 +10,7 @@ const BUSINESS = [
   },
   {
     q: "Am I committing to anything when I send a request?",
-    a: "No. A request is you asking us to get in touch — nothing is booked and nothing is charged. Our team calls you, talks through what you need, and quotes it. You decide from there.",
+    a: "No. A request is you asking us to get in touch. Nothing is booked and nothing is charged. Our team calls you, talks through what you need, and quotes it. You decide from there.",
   },
   {
     q: "How quickly will someone get back to me?",
@@ -18,7 +18,7 @@ const BUSINESS = [
   },
   {
     q: "Do you actually do the work, or just pass it on?",
-    a: "Both, depending on what it is. Some work our own team handles. For hoardings, printing, shoots and events we use partners we've verified, and we manage them for you — you deal with us throughout.",
+    a: "Both, depending on what it is. Some work our own team handles. For hoardings, printing, shoots and events we use partners we've verified, and we manage them for you, so you deal with us throughout.",
   },
   {
     q: "Can I use it if my business is outside Andhra Pradesh?",
@@ -85,7 +85,7 @@ const BUSINESS = [
 const PARTNERS = [
   {
     q: "What is Lasan Mart Hub, and should I be on it?",
-    a: "Lasan Mart Hub is the other side of the same business. If you provide services — you're a creator, run a printing or hoarding business, or freelance as a photographer, editor or marketer — that's where you get work. Both apps are open to anyone, though, and many people use both: install Lasan Mart alongside Hub to post your work on Lasan Vibes, where every Lasan Mart user can see it.",
+    a: "Lasan Mart Hub is the other side of the same business. If you provide services (you're a creator, run a printing or hoarding business, or freelance as a photographer, editor or marketer), that's where you get work. Both apps are open to anyone, though, and many people use both: install Lasan Mart alongside Hub to post your work on Lasan Vibes, where every Lasan Mart user can see it.",
   },
   {
     q: "How does a partner get work through you?",

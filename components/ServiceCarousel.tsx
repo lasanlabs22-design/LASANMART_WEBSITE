@@ -18,7 +18,7 @@ const SLIDES: Slide[] = [
   {
     eyebrow: "Offline",
     title: "Hoardings & Outdoor",
-    body: "The billboard on the road your customers drive every day. Site selection, printing, mounting and permissions — handled.",
+    body: "The billboard on the road your customers drive every day. Site selection, printing, mounting and permissions, all handled.",
     tags: ["Site scouting", "Design & print", "Permissions", "Photo proof"],
     gradient: "linear-gradient(150deg, #FF9A4D, #E63946)",
     accent: "#FFE0CC",
@@ -55,7 +55,7 @@ const SLIDES: Slide[] = [
   {
     eyebrow: "Build",
     title: "Websites & Software",
-    body: "Landing pages, full websites, custom CRM and attendance systems — built around how your business actually runs.",
+    body: "Landing pages, full websites, custom CRM and attendance systems, built around how your business actually runs.",
     tags: ["Websites", "Landing pages", "Custom CRM", "Attendance"],
     gradient: "linear-gradient(150deg, #2D3561, #14102E)",
     accent: "#C9CDEB",

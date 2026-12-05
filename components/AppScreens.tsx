@@ -669,7 +669,7 @@ export function TalentScreen() {
       <Header title="Hire a Freelancer" />
       <div className="p-4">
         <p className="text-[13.5px] leading-5 mb-3.5" style={{ color: LIGHT }}>
-          Pick what you need — more than one is fine. Our team finds the right
+          Pick what you need. More than one is fine. Our team finds the right
           person and comes back with a quote.
         </p>
         <div className="flex flex-col gap-2.5">
@@ -873,7 +873,7 @@ export function ToolsScreen() {
         <p className="text-[13px] leading-[19px] mb-5" style={{ color: LIGHT }}>
           Quotation Generation is free to use right away. Attendance Management
           (subscription plans) and Customised CRM (built for you) are set up on
-          request — tap one to enquire.
+          request. Tap one to enquire.
         </p>
 
         {TOOLS.map((t) => (
