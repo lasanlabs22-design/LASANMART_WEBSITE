@@ -89,17 +89,14 @@ const artName = (label: string) =>
   label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 /**
- * purple: under the app's purple page headers (HeaderInset)
+ * purple: inside PurpleTop, under the app's purple headers (HeaderInset)
  * dark: over full-screen video. light: a plain white screen.
  */
 function StatusBar({ tone = "light" }: { tone?: "light" | "purple" | "dark" }) {
   return (
     <div
       className="relative h-[38px] flex items-center justify-between px-6 text-[13px] font-semibold"
-      style={{
-        color: tone === "light" ? TEXT : "#fff",
-        background: tone === "purple" ? P : undefined,
-      }}
+      style={{ color: tone === "light" ? TEXT : "#fff" }}
     >
       <span>12:13</span>
       <span className="absolute left-1/2 top-[10px] -translate-x-1/2 w-[18px] h-[18px] rounded-full bg-black" />
@@ -112,16 +109,32 @@ function StatusBar({ tone = "light" }: { tone?: "light" | "purple" | "dark" }) {
   );
 }
 
+/**
+ * The purple top of a screen: status bar and header as one block, so
+ * there's no seam between them when the phone is scaled. Its colour also
+ * runs a few pixels past the top and sides, for the phone's rounded
+ * screen edge to clip, so no white shows through along the edge.
+ */
+function PurpleTop({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative text-white" style={{ background: P }}>
+      <span
+        aria-hidden
+        className="absolute -top-2 -inset-x-2 bottom-0"
+        style={{ background: P }}
+      />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
 /** The purple page header: back button, title, spacer or action */
 function Header({ title, right }: { title: string; right?: LucideIcon }) {
   const Right = right;
   return (
-    <>
+    <PurpleTop>
       <StatusBar tone="purple" />
-      <div
-        className="flex items-center justify-between px-3.5 py-2.5 text-white"
-        style={{ background: P }}
-      >
+      <div className="flex items-center justify-between px-3.5 py-2.5">
         <span className="w-[38px] h-[38px] rounded-xl flex items-center justify-center bg-white/16">
           <ArrowLeft size={20} />
         </span>
@@ -134,7 +147,7 @@ function Header({ title, right }: { title: string; right?: LucideIcon }) {
           <span className="w-[38px]" />
         )}
       </div>
-    </>
+    </PurpleTop>
   );
 }
 
@@ -266,10 +279,11 @@ function TabItem({ icon: Icon, label, on }: { icon: LucideIcon; label: string; o
 export function HomeScreen() {
   return (
     <div className="device-ui bg-white">
+      <PurpleTop>
       <StatusBar tone="purple" />
 
       {/* HomeHeader: purple, with the search bar left white */}
-      <div className="flex items-center gap-2 px-4 py-2.5" style={{ background: P }}>
+      <div className="flex items-center gap-2 px-4 py-2.5">
         <span className="flex items-center gap-[3px] rounded-[10px] px-2.5 h-[42px] text-[12px] font-medium text-white bg-white/16">
           <MapPin size={16} fill="#fff" color={P} strokeWidth={2} />
           Tirupati
@@ -292,6 +306,7 @@ export function HomeScreen() {
           </span>
         </span>
       </div>
+      </PurpleTop>
 
       {/* HomeGreeting */}
       <div
@@ -387,6 +402,41 @@ export function HomeScreen() {
       />
 
       <TabBar active="Home" />
+    </div>
+  );
+}
+
+/* ---------- All Services (Home's "View all") ---------- */
+
+const CATEGORY = {
+  online: { title: "Online Marketing", sub: "Get found, followed and chosen online", items: ONLINE_SERVICES },
+  offline: { title: "Offline Marketing", sub: "Be seen on every street and screen", items: OFFLINE_SERVICES },
+};
+
+/** AllServicesScreen.tsx: every service in a category, three to a row */
+export function AllServicesScreen({ category = "offline" }: { category?: "online" | "offline" }) {
+  const { title, sub, items } = CATEGORY[category];
+  return (
+    <div className="device-ui bg-white">
+      <Header title={title} />
+      <div className="p-4">
+        <p className="text-[13.5px] leading-5 mb-[18px]" style={{ color: LIGHT }}>
+          {sub}. Tap a service to tell us what you need.
+        </p>
+        <div className="grid grid-cols-3 gap-x-2.5 gap-y-[18px]">
+          {items.map((label) => (
+            <span key={label} className="flex flex-col items-center">
+              <Art
+                src={`services/${artName(label)}`}
+                w={80}
+                h={80}
+                className="w-20 h-20 object-contain mb-1.5"
+              />
+              <span className="text-[12.5px] leading-4 font-bold text-center">{label}</span>
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -999,5 +1049,6 @@ export const SCREEN_LABELS = {
   talent: "Hire a Freelancer screen with iPhone Photography and Cinematic Drone picked, showing their fixed prices",
   vibes: "Lasan Vibes, a full-screen short-video feed from local businesses",
   quote: "New Quotation screen with line items, 18% tax and a Generate & Share PDF button",
+  offline: "Offline Marketing screen: all 15 offline services, from Hoardings and LED Boards to Exhibitions, each with its picture",
   hub: "Lasan Mart Hub sign-up asking whether you are an Influencer, Vendor or Freelancer",
 };

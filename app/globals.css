@@ -147,17 +147,52 @@ body {
   animation: drift 18s ease-in-out infinite;
 }
 
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
-  }
-  50% {
-    transform: translateY(-14px) rotate(var(--tilt, 0deg));
+/* The hero's ring of service artwork. The ring turns; each picture turns
+   back the same amount, so it stays upright as it travels. */
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
   }
 }
-.floaty {
-  animation: floaty 6s ease-in-out infinite;
+.service-orbit {
+  --r: 205px;
+  --item: 34px;
+  width: 0;
+  height: 0;
+  animation: orbitSpin 150s linear infinite;
+}
+.service-orbit-track {
+  position: absolute;
+  left: calc(var(--r) * -1);
+  top: calc(var(--r) * -1);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(95, 37, 159, 0.16);
+}
+.service-orbit-item {
+  display: block;
+  width: var(--item);
+  height: var(--item);
+  /* Tailwind caps images at 100% of their box, and the box here is
+     sized by its content, so without this they collapse to 0 wide */
+  max-width: none;
+  margin: calc(var(--item) / -2) 0 0 calc(var(--item) / -2);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(46, 16, 101, 0.18));
+  animation: orbitSpin 150s linear infinite reverse;
+}
+@media (min-width: 640px) {
+  .service-orbit {
+    --r: 255px;
+    --item: 42px;
+  }
+}
+@media (min-width: 1024px) {
+  .service-orbit {
+    --r: 290px;
+    --item: 48px;
+  }
 }
 
 /* ---------- Bits ---------- */
@@ -577,7 +612,10 @@ body {
   left: 0;
   width: 360px;
   height: 760px;
-  overflow: hidden;
+  /* No overflow clip here: .device-screen clips with its rounded corners.
+     A second, square clip on this scaled (and often tilted) layer gets a
+     soft edge that lets the white behind it show as a hairline around
+     purple headers. */
   transform: scale(var(--s, 0.6));
   transform-origin: 0 0;
   color: #1a1a1a;
