@@ -28,6 +28,7 @@ import Reveal from "@/components/Reveal";
 import StoreButton from "@/components/StoreButton";
 import ServiceCarousel from "@/components/ServiceCarousel";
 import Faq from "@/components/Faq";
+import FounderStory from "@/components/FounderStory";
 import { PLANS, CONTACT } from "@/lib/site";
 
 /** Eyebrow, heading and an optional line under it, centred */
@@ -194,6 +195,19 @@ export default function Home() {
           </SectionIntro>
 
           <RequestJourney />
+        </div>
+      </section>
+
+      {/* ==================== OUR STORY ==================== */}
+      <section id="story" className="relative z-10 py-16 sm:py-24 px-5 scroll-mt-16 overflow-x-clip">
+        <div className="max-w-6xl mx-auto">
+          <SectionIntro eyebrow="Why Lasan Mart exists">
+            Built by someone who
+            <br />
+            heard it <span className="marker">every day.</span>
+          </SectionIntro>
+
+          <FounderStory />
         </div>
       </section>
 

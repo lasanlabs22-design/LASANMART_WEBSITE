@@ -1,5 +1,6 @@
-/** Swap this the moment you're live on Play Store */
-export const PLAY_STORE_URL = "";
+/** The Lasan Mart listing (package com.lasanmart.app, from the app's app.json) */
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.lasanmart.app";
 
 export const CONTACT = {
   phone: "8309074248",
