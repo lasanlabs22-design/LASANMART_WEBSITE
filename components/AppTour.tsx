@@ -7,20 +7,24 @@ import {
   LayoutGrid,
   Lightbulb,
   Play,
+  Signpost,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import Device from "./Device";
 import {
+  HoardingScreen,
   HomeScreen,
   IdeasScreen,
   QuoteScreen,
   SCREEN_LABELS,
   TalentScreen,
+  ToolsScreen,
   VibesScreen,
 } from "./AppScreens";
 
 type Stop = {
-  key: "home" | "ideas" | "talent" | "vibes" | "quote";
+  key: "home" | "hoardings" | "ideas" | "talent" | "vibes" | "tools" | "quote";
   tab: string;
   icon: LucideIcon;
   c: string;
@@ -36,6 +40,14 @@ const STOPS: Stop[] = [
     c: "#5F259F",
     title: "Every service on one screen",
     body: "Thirty online and offline services, each with its own picture so you find it at a glance. Tap Hoardings, Social Media or WhatsApp Automation, say what you need, and send it.",
+  },
+  {
+    key: "hoardings",
+    tab: "Hoardings",
+    icon: Signpost,
+    c: "#E63946",
+    title: "Book a hoarding near you",
+    body: "Browse hoardings by city and area, with photos, size, lighting and the monthly rent. Pick how many months you need, see the total, and request it in one tap.",
   },
   {
     key: "ideas",
@@ -62,17 +74,32 @@ const STOPS: Stop[] = [
     body: "A short-video feed of shoots, launches and offers from businesses near you. Once our team approves you, post your own videos of up to 90 seconds.",
   },
   {
+    key: "tools",
+    tab: "Lasan Tools",
+    icon: Wrench,
+    c: "#12B3A0",
+    title: "Tools to run your business",
+    body: "Tap the button in the middle of the tab bar for Lasan Tools: a free quotation maker, plus staff attendance and a CRM built around how you work, set up on request.",
+  },
+  {
     key: "quote",
-    tab: "Free tools",
+    tab: "Quotations",
     icon: FileText,
     c: "#FF6B35",
     title: "Send a quotation in a minute",
-    body: "A free quotation maker with your logo as a watermark, line items, GST and a validity period, shared as a PDF on WhatsApp. Need staff attendance or a CRM? We build those for you.",
+    body: "Free, right in the app: your logo as a watermark, line items, GST and a validity period, shared as a PDF on WhatsApp.",
   },
 ];
 
+/* Scrolled a little, so the Offline Marketing row shows under Online */
+function TourHome() {
+  return <HomeScreen scroll={240} />;
+}
+
 const SCREENS = {
-  home: HomeScreen,
+  home: TourHome,
+  hoardings: HoardingScreen,
+  tools: ToolsScreen,
   ideas: IdeasScreen,
   talent: TalentScreen,
   quote: QuoteScreen,
@@ -120,7 +147,9 @@ export default function AppTour() {
       className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-center mt-12 sm:mt-16"
     >
       {/* The phone */}
-      <div className="lg:order-2 flex justify-center">
+      {/* min-w-0 on both columns: without it the phones' chip row (it
+          scrolls sideways) sets the grid's width and pushes it off screen */}
+      <div className="lg:order-2 min-w-0 flex justify-center">
         <div className="relative">
           <div
             aria-hidden
@@ -158,7 +187,7 @@ export default function AppTour() {
       </div>
 
       {/* The stops */}
-      <div className="lg:order-1">
+      <div className="lg:order-1 min-w-0">
         {/* Phones: a row of chips, then the words for the open one */}
         <div className="lg:hidden">
           <div className="flex gap-2 overflow-x-auto -mx-5 px-5 pb-1 [scrollbar-width:none]">

@@ -8,7 +8,6 @@ import {
   ChevronDown,
   CirclePlay,
   CircleCheckBig,
-  Dot,
   Eye,
   FileText,
   Flag,
@@ -32,6 +31,7 @@ import {
   Utensils,
   Wallet,
   Wifi,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import LoopVideo from "./LoopVideo";
@@ -129,16 +129,28 @@ function PurpleTop({ children }: { children: React.ReactNode }) {
 }
 
 /** The purple page header: back button, title, spacer or action */
-function Header({ title, right }: { title: string; right?: LucideIcon }) {
+function Header({
+  title,
+  right,
+  left: Left = ArrowLeft,
+  big = false,
+}: {
+  title: string;
+  right?: LucideIcon;
+  /** Lasan Tools opens as a modal, so it closes with an × */
+  left?: LucideIcon;
+  /** Lasan Tools' title is the bolder, larger display face */
+  big?: boolean;
+}) {
   const Right = right;
   return (
     <PurpleTop>
       <StatusBar tone="purple" />
       <div className="flex items-center justify-between px-3.5 py-2.5">
         <span className="w-[38px] h-[38px] rounded-xl flex items-center justify-center bg-white/16">
-          <ArrowLeft size={20} />
+          <Left size={20} />
         </span>
-        <span className="display-md text-[17px]">{title}</span>
+        <span className={big ? "display text-[19px]" : "display-md text-[17px]"}>{title}</span>
         {Right ? (
           <span className="w-[38px] h-[38px] rounded-xl flex items-center justify-center bg-white/16">
             <Right size={19} />
@@ -276,9 +288,14 @@ function TabItem({ icon: Icon, label, on }: { icon: LucideIcon; label: string; o
   );
 }
 
-export function HomeScreen() {
+/**
+ * scroll: how far the page has been scrolled under the fixed header, in
+ * px. About 240 brings the Offline Marketing row into view.
+ */
+export function HomeScreen({ scroll = 0 }: { scroll?: number }) {
   return (
     <div className="device-ui bg-white">
+      <div className="relative z-10">
       <PurpleTop>
       <StatusBar tone="purple" />
 
@@ -307,7 +324,9 @@ export function HomeScreen() {
         </span>
       </div>
       </PurpleTop>
+      </div>
 
+      <div style={{ marginTop: -scroll }}>
       {/* HomeGreeting */}
       <div
         className="relative overflow-hidden mx-4 mt-4 py-4 pl-[18px] pr-4 rounded-[22px] border flex items-center gap-3"
@@ -400,6 +419,7 @@ export function HomeScreen() {
         sub="Be seen on every street and screen"
         items={OFFLINE_SERVICES}
       />
+      </div>
 
       <TabBar active="Home" />
     </div>
@@ -546,60 +566,42 @@ export function IdeasScreen() {
 
 /* ---------- Hire a Freelancer ---------- */
 
-type Freelancer = {
-  id: string;
-  label: string;
-  blurb: string;
-  c: string;
-  price?: string;
-  asks: string[];
-};
+/*
+ * As the screen opens: nothing picked yet, so every service shows, each
+ * with the empty ring that says it can be picked.
+ */
+
+type Freelancer = { id: string; label: string; blurb: string };
 
 /** freelancerServices.ts, in the app's order */
 const FREELANCERS: Freelancer[] = [
-  { id: "iphone-photography", label: "iPhone Photography", blurb: "Quick, sharp phone shoots", c: "#3A86FF", price: "₹1,999 · 1 hr", asks: ["What needs shooting?", "Roughly how many photos?"] },
-  { id: "camera-videography", label: "Camera & Videography", blurb: "Pro photo and video shoots", c: "#C13584", price: "₹4,999 · 4 hrs", asks: ["Photos, video or both?", "Where is the shoot, and how long?"] },
-  { id: "drone", label: "Cinematic Drone Photo & Video", blurb: "Aerial photos and video", c: "#0891B2", price: "₹6,999 · 4 hrs", asks: ["Where should we fly?", "Photos, video or both?"] },
-  { id: "video-editing", label: "Video Editing", blurb: "Cutting, colour, subtitles", c: "#7B3FC4", asks: ["Do you have the footage already?", "What format do you need?"] },
-  { id: "creatives-brochures", label: "Creatives & Brochures", blurb: "Posts, flyers, brochures", c: "#E8AE00", asks: ["What do you need designed?", "For print, online or both?"] },
-  { id: "theatre-ads", label: "Theatre Ads", blurb: "Your ad on cinema screens", c: "#E63946", asks: ["Which city or theatres?", "Do you already have the ad video?"] },
-  { id: "software-development", label: "Software Development", blurb: "Websites, apps, automation", c: "#FF6B35", asks: ["What should it do?", "Website, app, or something else?"] },
+  { id: "iphone-photography", label: "iPhone Photography", blurb: "Quick, sharp phone shoots" },
+  { id: "camera-videography", label: "Camera & Videography", blurb: "Pro photo and video shoots" },
+  { id: "drone", label: "Cinematic Drone Photo & Video", blurb: "Aerial photos and video" },
+  { id: "video-editing", label: "Video Editing", blurb: "Cutting, colour, subtitles" },
+  { id: "creatives-brochures", label: "Creatives & Brochures", blurb: "Posts, flyers, brochures" },
+  { id: "theatre-ads", label: "Theatre Ads", blurb: "Your ad on cinema screens" },
+  { id: "software-development", label: "Software Development", blurb: "Websites, apps, automation" },
 ];
-
-/* Picked in this order; the details panel hangs under the last one's row */
-const PICKED = ["iphone-photography", "drone"];
 
 /* The grid fits the screen in the app: (664 − intro − padding) ÷ 4 rows */
 const BOX_W = 159;
 const BOX_H = 126;
 const BOX_BLACK = "#0E0E12";
 
-function BoxTick({ on, c }: { on: boolean; c: string }) {
+/** The empty ring in each box's corner (BoxTick, not picked) */
+function BoxRing() {
   return (
-    <span
-      className="absolute top-3 right-3 w-[22px] h-[22px] rounded-full border-[1.5px] flex items-center justify-center text-white"
-      style={{
-        borderColor: on ? c : "rgba(255,255,255,0.7)",
-        background: on ? c : "transparent",
-      }}
-    >
-      {on && <Check size={13} strokeWidth={3} />}
-    </span>
+    <span className="absolute top-3 right-3 w-[22px] h-[22px] rounded-full border-[1.5px] border-white/70" />
   );
 }
 
 function FreelancerBox({ s }: { s: Freelancer }) {
-  const on = PICKED.includes(s.id);
   const artH = BOX_H - 54;
   return (
     <div
-      className="relative rounded-[18px] border-2 overflow-hidden flex flex-col"
-      style={{
-        width: BOX_W,
-        height: BOX_H,
-        background: BOX_BLACK,
-        borderColor: on ? s.c : "transparent",
-      }}
+      className="relative rounded-[18px] border-2 border-transparent overflow-hidden flex flex-col"
+      style={{ width: BOX_W, height: BOX_H, background: BOX_BLACK }}
     >
       <div className="relative flex justify-center overflow-hidden" style={{ height: artH }}>
         <Art src={`freelancers/${s.id}`} w={108} h={artH} className="h-full w-auto object-contain" />
@@ -618,17 +620,17 @@ function FreelancerBox({ s }: { s: Freelancer }) {
           {s.blurb}
         </span>
       </div>
-      <BoxTick on={on} c={s.c} />
+      <BoxRing />
     </div>
   );
 }
 
+/** A lone last service runs full width: art on the right, copy on the left */
 function FreelancerBanner({ s }: { s: Freelancer }) {
-  const on = PICKED.includes(s.id);
   return (
     <div
-      className="relative rounded-[18px] border-2 overflow-hidden flex items-center w-full"
-      style={{ height: BOX_H, background: BOX_BLACK, borderColor: on ? s.c : "transparent" }}
+      className="relative rounded-[18px] border-2 border-transparent overflow-hidden flex items-center w-full"
+      style={{ height: BOX_H, background: BOX_BLACK }}
     >
       <Art
         src={`freelancers/${s.id}`}
@@ -646,56 +648,7 @@ function FreelancerBanner({ s }: { s: Freelancer }) {
         <span className="block display text-[17px] leading-[21px] text-white">{s.label}</span>
         <span className="block text-[12px] leading-4 text-white/78 mt-1">{s.blurb}</span>
       </span>
-      <BoxTick on={on} c={s.c} />
-    </div>
-  );
-}
-
-function FreelancerPanel() {
-  const chosen = FREELANCERS.filter((s) => PICKED.includes(s.id));
-  const anchor = chosen.find((s) => s.id === PICKED[PICKED.length - 1])!;
-  return (
-    <div className="rounded-[20px] border-2 bg-white pt-3.5 px-3.5 pb-4" style={{ borderColor: anchor.c }}>
-      <div className="space-y-2 mb-3 px-0.5">
-        {chosen
-          .filter((s) => s.price)
-          .map((s) => (
-            <div key={s.id} className="flex items-center justify-between gap-2.5">
-              <span className="flex-1 truncate text-[14px] font-bold">{s.label}</span>
-              <span className="display text-[16px]" style={{ color: s.c }}>
-                {s.price}
-              </span>
-            </div>
-          ))}
-      </div>
-      <div className="rounded-[14px] p-3.5" style={{ background: SURFACE }}>
-        <p
-          className="text-[11px] font-bold uppercase tracking-[0.07em] mb-2"
-          style={{ color: LIGHT }}
-        >
-          Worth telling us
-        </p>
-        {chosen.flatMap((s) =>
-          s.asks.map((a) => (
-            <p key={a + s.id} className="flex items-center text-[13px] leading-[18px]">
-              <Dot size={18} color={LIGHT} className="shrink-0" />
-              {a}
-            </p>
-          )),
-        )}
-      </div>
-      <p className="text-[13px] font-bold mt-[18px] mb-2.5">
-        What do you need? <span className="font-medium" style={{ color: LIGHT }}>(optional)</span>
-      </p>
-      <p className="text-[12px] leading-[17px] -mt-1.5 mb-2.5" style={{ color: LIGHT }}>
-        Not sure yet? Leave it blank — our team will work it out with you.
-      </p>
-      <div
-        className="h-[120px] rounded-[14px] border-[1.5px] px-3.5 py-[13px] text-[15px] leading-[21px]"
-        style={{ background: SURFACE, borderColor: BORDER, color: LIGHT }}
-      >
-        Tell us about the work — the more detail, the better the quote
-      </div>
+      <BoxRing />
     </div>
   );
 }
@@ -703,7 +656,6 @@ function FreelancerPanel() {
 export function TalentScreen() {
   const rows: Freelancer[][] = [];
   for (let i = 0; i < FREELANCERS.length; i += 2) rows.push(FREELANCERS.slice(i, i + 2));
-  const anchorId = PICKED[PICKED.length - 1];
   return (
     <div className="device-ui bg-white">
       <Header title="Hire a Freelancer" />
@@ -714,18 +666,265 @@ export function TalentScreen() {
         </p>
         <div className="flex flex-col gap-2.5">
           {rows.map((row) => (
-            <div key={row[0].id} className="contents">
-              <div className="flex gap-2.5">
-                {row.length === 1 ? (
-                  <FreelancerBanner s={row[0]} />
-                ) : (
-                  row.map((s) => <FreelancerBox key={s.id} s={s} />)
-                )}
-              </div>
-              {row.some((s) => s.id === anchorId) && <FreelancerPanel />}
+            <div key={row[0].id} className="flex gap-2.5">
+              {row.length === 1 ? (
+                <FreelancerBanner s={row[0]} />
+              ) : (
+                row.map((s) => <FreelancerBox key={s.id} s={s} />)
+              )}
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Hoarding details ---------- */
+
+/* Violet and gold, as in HoardingDetailScreen.tsx */
+const H_BG = "#22123F";
+const H_GOLD = "#FFC93C";
+const H_INK = "#2A1650";
+
+/** The live listing on the API, as the app shows it */
+const HOARDING = {
+  title: "Korlagunta, Facing Lasan Media Works",
+  place: "Reddy and Reddy Colony, VV Mahal Road, Tirupati",
+  price: 85000,
+  minMonths: 3,
+};
+
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+export function HoardingScreen() {
+  const { title, place, price, minMonths } = HOARDING;
+  const months = [minMonths, ...[1, 3, 6, 9, 12].filter((m) => m > minMonths)];
+  const picked = minMonths;
+  return (
+    <div className="device-ui bg-white">
+      <div className="relative z-10">
+        <Header title="Hoarding details" />
+      </div>
+
+      {/* Scrolled a little, as you would to reach the month picker */}
+      <div className="-mt-[64px]">
+        <div
+          className="relative overflow-hidden rounded-b-[28px]"
+          style={{ background: H_BG }}
+        >
+          <span className="absolute -right-[70px] -bottom-[70px] w-60 h-60 rounded-full bg-white/6" />
+          <div className="relative h-[252px]">
+            <Art src="hoarding" w={378} h={252} className="w-full h-full object-cover" />
+            <span
+              className="absolute inset-0"
+              style={{ background: `linear-gradient(180deg, rgba(34,18,63,0) 60%, ${H_BG})` }}
+            />
+          </div>
+
+          <div className="relative px-4 pb-5 -mt-1.5">
+            <span className="inline-flex items-center gap-1.5 rounded-[10px] px-2.5 py-[5px] bg-[#E7F6EF] text-[#0B8457] text-[12px] font-bold">
+              <span className="w-[7px] h-[7px] rounded-full bg-[#0B8457]" />
+              Available now
+            </span>
+            <p className="display text-[23px] leading-[29px] text-white mt-2.5">{title}</p>
+            <p className="flex items-start gap-[5px] mt-2 text-[13.5px] leading-[19px] text-white/78">
+              <MapPin size={16} fill={H_GOLD} color={H_BG} className="shrink-0 mt-px" />
+              {place}
+            </p>
+
+            <div className="mt-4 p-4 rounded-[18px] border border-white/12 bg-white/7 flex items-center justify-between">
+              <span>
+                <span className="block text-[10.5px] font-bold tracking-[0.11em] text-white/60">
+                  RENT
+                </span>
+                <span className="block display text-[26px] mt-0.5" style={{ color: H_GOLD }}>
+                  {inr(price)}
+                  <span className="font-[family-name:var(--font-body)] font-medium text-[13px] tracking-normal text-white/65">
+                    {" "}
+                    / month
+                  </span>
+                </span>
+              </span>
+              <span
+                className="rounded-[10px] border px-2.5 py-1.5 text-[12px] font-bold"
+                style={{
+                  color: H_GOLD,
+                  borderColor: "rgba(255,201,60,0.55)",
+                  background: "rgba(255,201,60,0.12)",
+                }}
+              >
+                Min. {minMonths} months
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-4">
+          <p className="display text-[16px] mt-1 mb-3">How long do you need it?</p>
+          <div className="flex gap-2">
+            {months.map((m) => {
+              const on = m === picked;
+              return (
+                <span
+                  key={m}
+                  className="flex-1 flex flex-col items-center py-2.5 rounded-[14px] border-[1.5px]"
+                  style={{ background: on ? H_BG : "#fff", borderColor: on ? H_BG : BORDER }}
+                >
+                  <span className="display text-[18px]" style={{ color: on ? H_GOLD : TEXT }}>
+                    {m}
+                  </span>
+                  <span className="text-[11px] mt-px" style={{ color: on ? "rgba(255,255,255,0.75)" : LIGHT }}>
+                    months
+                  </span>
+                </span>
+              );
+            })}
+          </div>
+          <div
+            className="mt-3 px-3.5 py-3 rounded-[14px] flex items-center justify-between"
+            style={{ background: P_SOFT }}
+          >
+            <span className="text-[13px]">
+              {inr(price)} × {picked} months
+            </span>
+            <span className="display text-[17px]" style={{ color: H_INK }}>
+              {inr(price * picked)}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Sticky footer */}
+      <div
+        className="absolute inset-x-0 bottom-0 bg-white border-t px-4 pt-3 pb-[30px] flex items-center gap-3.5"
+        style={{ borderColor: BORDER }}
+      >
+        <span className="flex-1">
+          <span className="block display text-[18px]" style={{ color: H_INK }}>
+            {inr(price * picked)}
+          </span>
+          <span className="block text-[11.5px]" style={{ color: LIGHT }}>
+            est. for {picked} months
+          </span>
+        </span>
+        <span
+          className="h-[52px] px-[18px] rounded-[14px] flex items-center gap-2 text-[15px] font-bold shadow-[0_6px_12px_rgba(184,134,11,0.3)]"
+          style={{ background: H_GOLD, color: H_INK }}
+        >
+          Request this hoarding
+          <ArrowRight size={17} />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Lasan Tools ---------- */
+
+/** LasanToolsScreen.tsx's three tools */
+const TOOLS = [
+  {
+    id: "quotation",
+    title: "Quotation Generation",
+    tagline: "Professional quotes in under a minute",
+    detail:
+      "Build branded quotations with your logo, line items and taxes, then send them on WhatsApp or email straight from your phone.",
+    points: ["Branded templates", "GST-ready", "Share instantly"],
+    base: "#B0290C",
+    badge: "FREE TOOL",
+    free: true,
+  },
+  {
+    id: "attendance",
+    title: "Attendance Management",
+    tagline: "Know who showed up, without the register",
+    detail:
+      "Mark staff attendance with a tap, track leaves and shifts, and pull monthly reports when it is time to calculate salaries.",
+    points: ["One-tap marking", "Leave tracking", "Monthly reports"],
+    base: "#017270",
+    badge: "SUBSCRIPTION · ON REQUEST",
+  },
+  {
+    id: "crm",
+    title: "Customised CRM",
+    tagline: "A CRM shaped around how you work",
+    detail:
+      "Stop forcing your business into someone else's software. We build the fields, stages and reports your team actually uses.",
+    points: ["Your workflow", "Your fields", "Fully supported"],
+    base: "#4B0A98",
+    badge: "CUSTOM-BUILT · ON REQUEST",
+  },
+];
+
+export function ToolsScreen() {
+  return (
+    <div className="device-ui bg-white">
+      <Header title="Lasan Tools" left={X} big />
+      <div className="p-4">
+        <p className="text-[13px] leading-[19px] mb-5" style={{ color: LIGHT }}>
+          Quotation Generation is free to use right away. Attendance Management
+          (subscription plans) and Customised CRM (built for you) are set up on
+          request — tap one to enquire.
+        </p>
+
+        {TOOLS.map((t) => (
+          <div
+            key={t.id}
+            className="relative mb-3 rounded-[20px] overflow-hidden shadow-[0_6px_12px_rgba(0,0,0,0.16)]"
+            style={{ background: t.base }}
+          >
+            <div className="relative min-h-[149px] px-3.5 py-3 flex items-center">
+              <Art
+                src={`tools/${t.id}`}
+                w={328}
+                h={149}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <span
+                className="absolute inset-0"
+                style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.3), rgba(0,0,0,0) 60%)" }}
+              />
+              <span className="relative w-[52%]">
+                <span
+                  className="inline-block rounded-[5px] px-1.5 py-0.5 mb-1.5 text-[8.5px] font-bold tracking-[0.09em]"
+                  style={
+                    t.free
+                      ? { background: GOLD, color: DEEP }
+                      : { background: "rgba(255,255,255,0.2)", color: "#fff" }
+                  }
+                >
+                  {t.badge}
+                </span>
+                <span className="block display text-[18px] leading-[22px] text-white">
+                  {t.title}
+                </span>
+                <span className="block text-[12px] leading-4 font-bold text-white/88 mt-1">
+                  {t.tagline}
+                </span>
+              </span>
+            </div>
+
+            <div className="px-3.5 pb-3.5">
+              <p className="text-[12px] leading-[17px] text-white/82">{t.detail}</p>
+              <div className="flex flex-wrap mt-1 pr-10">
+                {t.points.map((p) => (
+                  <span
+                    key={p}
+                    className="mr-1.5 mt-1.5 flex items-center gap-1 rounded-[7px] px-2 py-1 bg-white/16 text-white text-[10px] font-bold"
+                  >
+                    <Check size={11} strokeWidth={3} />
+                    {p}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <span className="absolute right-3.5 bottom-3.5 w-[30px] h-[30px] rounded-full bg-white/22 flex items-center justify-center text-white">
+              <ArrowRight size={16} />
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -1045,10 +1244,12 @@ export function HubScreen() {
 /** What each screen shows, for screen readers */
 export const SCREEN_LABELS = {
   home: "Lasan Mart Home screen: a greeting card, the Business Ideas banner, then Online and Offline Marketing services with their artwork",
+  offline: "Offline Marketing screen: all 15 offline services, from Hoardings and LED Boards to Exhibitions, each with its picture",
+  hoardings: "Hoarding details screen: a front-lit billboard on VV Mahal Road, Tirupati, at ₹85,000 a month, with a 3, 6, 9 or 12 month picker and a Request this hoarding button",
+  tools: "Lasan Tools screen: Quotation Generation (free), Attendance Management and Customised CRM",
   ideas: "Business Ideas screen showing the Restaurants & Cafes playbook",
-  talent: "Hire a Freelancer screen with iPhone Photography and Cinematic Drone picked, showing their fixed prices",
+  talent: "Hire a Freelancer screen: seven services, from iPhone Photography and drone shoots to Software Development, each with its picture",
   vibes: "Lasan Vibes, a full-screen short-video feed from local businesses",
   quote: "New Quotation screen with line items, 18% tax and a Generate & Share PDF button",
-  offline: "Offline Marketing screen: all 15 offline services, from Hoardings and LED Boards to Exhibitions, each with its picture",
   hub: "Lasan Mart Hub sign-up asking whether you are an Influencer, Vendor or Freelancer",
 };
