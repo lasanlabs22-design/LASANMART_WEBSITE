@@ -35,7 +35,7 @@ const STOPS: Stop[] = [
     icon: LayoutGrid,
     c: "#5F259F",
     title: "Every service on one screen",
-    body: "Thirty online and offline services, laid out like the apps on your phone. Tap Hoardings, Social Media or WhatsApp Automation, say what you need, and send it.",
+    body: "Thirty online and offline services, each with its own picture so you find it at a glance. Tap Hoardings, Social Media or WhatsApp Automation, say what you need, and send it.",
   },
   {
     key: "ideas",
@@ -51,7 +51,7 @@ const STOPS: Stop[] = [
     icon: Camera,
     c: "#3A86FF",
     title: "Photographers, editors and developers",
-    body: "Need a product shoot, a reel edited or a website built? Pick the skills, describe the job, and we come back with the right person and a price. Influencers too, by city and category.",
+    body: "Phone shoots from ₹1,999, camera and drone shoots, video editing, design and software. Pick what you need and we come back with the right person and a price. Influencers too, by city and category.",
   },
   {
     key: "vibes",
