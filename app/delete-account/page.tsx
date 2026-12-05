@@ -3,7 +3,7 @@ import { CONTACT } from "@/lib/site";
 import PoweredBy from "@/components/PoweredBy";
 
 export const metadata = {
-  title: "Delete your account — Lasan Mart",
+  title: "Delete your account | Lasan Mart",
   description:
     "How to delete your Lasan Mart or Lasan Mart Hub account and the data attached to it.",
 };

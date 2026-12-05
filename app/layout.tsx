@@ -29,11 +29,11 @@ const signature = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Lasan Mart — Your whole marketing team, in one app",
+  title: "Lasan Mart | Your whole marketing team, in one app",
   description:
     "30 marketing services on your phone, from Instagram reels and Google ads to hoardings and events. Pick one, and our Tirupati team calls you back with a plan and a price.",
   openGraph: {
-    title: "Lasan Mart — Your whole marketing team, in one app",
+    title: "Lasan Mart | Your whole marketing team, in one app",
     description:
       "Pick a service in the app, tell us what you need, and our team does the rest. Free to use; you only pay for work you approve.",
     type: "website",

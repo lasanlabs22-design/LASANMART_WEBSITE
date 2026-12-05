@@ -62,7 +62,7 @@ export default function StoreButton({
               className="absolute left-0 top-full mt-2 z-20 w-max max-w-[240px] text-left text-[12.5px] leading-snug px-3 py-2 rounded-xl rise"
               style={{ background: "var(--yellow)", color: "var(--ink)" }}
             >
-              Launching shortly — call us and we&apos;ll set you up today
+              Launching shortly. Call us and we&apos;ll set you up today
             </div>
           )}
         </div>
