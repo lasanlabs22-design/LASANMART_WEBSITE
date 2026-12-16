@@ -5,12 +5,14 @@ import { PLAY_STORE_URL } from "@/lib/site";
 
 export default function StoreButton({
   variant = "light",
+  url = PLAY_STORE_URL,
 }: {
   variant?: "light" | "dark";
+  url?: string;
 }) {
   const [nudged, setNudged] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const live = PLAY_STORE_URL.length > 0;
+  const live = url.length > 0;
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -72,7 +74,7 @@ export default function StoreButton({
 
   return (
     <a
-      href={PLAY_STORE_URL}
+      href={url}
       target="_blank"
       rel="noopener noreferrer"
       className={classes}

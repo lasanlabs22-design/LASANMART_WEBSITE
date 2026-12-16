@@ -29,7 +29,7 @@ import StoreButton from "@/components/StoreButton";
 import ServiceCarousel from "@/components/ServiceCarousel";
 import Faq from "@/components/Faq";
 import FounderStory from "@/components/FounderStory";
-import { PLANS, CONTACT } from "@/lib/site";
+import { PLANS, CONTACT, HUB_STORE_URL } from "@/lib/site";
 
 /** Eyebrow, heading and an optional line under it, centred */
 function SectionIntro({
@@ -480,7 +480,7 @@ export default function Home() {
                 className="text-[12px] font-bold tracking-[0.14em]"
                 style={{ color: "var(--yellow)" }}
               >
-                COMING SOON
+                NOW ON GOOGLE PLAY
               </span>
             </span>
 
@@ -542,8 +542,12 @@ export default function Home() {
               ))}
             </ul>
 
-            <p className="text-white/50 text-[14px] mt-9">
-              Want in when it opens?{" "}
+            <div className="mt-9">
+              <StoreButton url={HUB_STORE_URL} />
+            </div>
+
+            <p className="text-white/50 text-[14px] mt-5">
+              Questions before you join?{" "}
               <a
                 href={`https://wa.me/91${CONTACT.phone}`}
                 target="_blank"
