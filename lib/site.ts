@@ -2,6 +2,10 @@
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.lasanmart.app";
 
+/** The Lasan Hub listing (package com.lasanhub.app, from its app.json) */
+export const HUB_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.lasanhub.app";
+
 export const CONTACT = {
   phone: "8309074248",
   email: "admin@lasanlabs.com",
