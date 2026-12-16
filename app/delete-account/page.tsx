@@ -112,6 +112,8 @@ export default function DeleteAccount() {
                 "Your requests and their history",
                 "Your notifications and Lasan Vibes likes",
                 "Videos you posted to Lasan Vibes, including the files",
+                "Your Local business listing, if you have one",
+                "Your profile photo, company logo and listing photos",
                 "Your phone sign-in",
               ]}
             />

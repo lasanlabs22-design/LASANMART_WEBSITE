@@ -78,7 +78,7 @@ const BUSINESS = [
   },
   {
     q: "Is my business information safe with you?",
-    a: "Your details are used to contact you about your requests and nothing else. We never sell or share them. You can delete your account from Settings in the app, which removes your details, requests and videos straight away.",
+    a: "Yes. We use your details to contact you about your requests, and we never sell them. The one thing other people see is a Local listing, if you choose to have one: it shows your business details and phone number so customers can call you. You can remove it at any time, or delete your account from Settings, which removes your details, requests, videos and listing straight away.",
   },
 ];
 

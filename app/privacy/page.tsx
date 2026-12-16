@@ -8,7 +8,7 @@ export const metadata = {
     "How Lasan Mart and Lasan Mart Hub collect, use and protect your information.",
 };
 
-const UPDATED = "12 October 2026";
+const UPDATED = "16 December 2026";
 
 export default function Privacy() {
   return (
@@ -96,6 +96,7 @@ export default function Privacy() {
                 "Your one-tap feedback on finished work, which only our team sees",
                 "Videos and captions you post to Lasan Vibes, and what you tell us when you ask to post",
                 "Which Lasan Vibes videos you like",
+                "If you list your business in Local: its name, category, services, description, area, city, address, map location and photos, along with your phone number",
               ]}
             />
           </Sub>
@@ -138,6 +139,7 @@ export default function Privacy() {
               "To show you the status and history of your own requests",
               "To send you a notification when a request changes status",
               "To display videos you post to Lasan Vibes, along with your username",
+              "To show your business in Local, if you choose to list it",
               "To improve our services and understand which services businesses ask for most",
             ]}
           />
@@ -162,7 +164,7 @@ export default function Privacy() {
               },
               {
                 name: "Cloudinary",
-                use: "Storing and delivering Lasan Vibes videos, profile photos and company logos",
+                use: "Storing and delivering Lasan Vibes videos, profile photos, company logos and Local listing photos",
               },
               {
                 name: "Resend",
@@ -174,7 +176,7 @@ export default function Privacy() {
               },
               {
                 name: "Google Maps",
-                use: "Showing a map when you set your business location",
+                use: "Showing a map when you set your business or Local listing location",
               },
             ].map((p) => (
               <div
@@ -212,6 +214,43 @@ export default function Privacy() {
           </p>
         </Section>
 
+        <Section title="Local listings are public">
+          <p>
+            Local is a directory of businesses in Lasan Mart. Listing yours is
+            optional, and we only publish it once you agree.
+          </p>
+
+          <Sub title="What people can see">
+            <p>
+              A live listing is visible to everyone using the app, including
+              people who have not signed in. It shows your business name,
+              category, services, description, photos, address and map
+              location, and the <strong>phone number</strong> you verified, so
+              customers can call you. Please only add details you are happy to
+              share widely.
+            </p>
+          </Sub>
+
+          <Sub title="How it gets there">
+            <p>
+              You can list your business yourself after verifying your phone
+              number, or our team can add it for you once you have told us you
+              agree. Our team checks every listing you send, and checks it
+              again if you change it.
+            </p>
+          </Sub>
+
+          <Sub title="Changing or removing it">
+            <p>
+              You can edit or remove your listing at any time from Local or My
+              Account. Removing it takes it out of the app straight away and
+              deletes its photos from our storage. If our team added it for
+              you, verify the same phone number in the app to manage it, or
+              contact us and we will remove it.
+            </p>
+          </Sub>
+        </Section>
+
         <Section title="Lasan Mart Hub partners">
           <p>
             If you join Lasan Mart Hub as a creator, vendor or freelancer, we
@@ -225,6 +264,7 @@ export default function Privacy() {
                 "Your name, phone number, email address, city, a short description and a profile photo",
                 "Creators: your Instagram handle, what you post about, your follower count and your rate per post",
                 "Vendors: your company name, GST number, the services you offer and your rate card",
+                "Vendors with hoardings: each site's location, size, photos, price and availability",
                 "Freelancers: your skills, a portfolio link, your Instagram handle and your rate card",
                 "The jobs we offer you and how you respond: accepting, declining with a reason, progress updates and notes",
                 "Messages you send our team from the app about payment, your profile, availability or anything else",
@@ -240,6 +280,10 @@ export default function Privacy() {
               Instagram handle, follower count, category, city, rate per post
               and description. They never see your phone number, email or GST
               number. Vendor and freelancer profiles are seen only by our team.
+            </p>
+            <p>
+              Hoardings a vendor lists are shown in Lasan Mart once our team
+              approves them, without the vendor&apos;s name or contact details.
             </p>
             <p>
               When we offer you a job, you see the client&apos;s first name,
@@ -262,6 +306,7 @@ export default function Privacy() {
             items={[
               "Your contact details and requests are kept while you use the service, so you can see your own history",
               "Videos are kept until you delete them, or until our team removes them",
+              "Local listings are kept until you remove them, or until our team does",
               "Notification tokens are removed when you uninstall the app",
               "You can delete everything at any time. See below",
             ]}
@@ -272,9 +317,9 @@ export default function Privacy() {
           <Sub title="Deleting your data">
             <p>
               In Lasan Mart, go to Settings and tap Delete Account. That
-              removes your contact details, requests, notifications, likes and
-              videos straight away, along with your phone sign-in. It
-              doesn&apos;t touch a Lasan Mart Hub profile on the same number,
+              removes your contact details, photos, requests, notifications,
+              likes, videos and Local listing straight away, along with your
+              phone sign-in. It doesn&apos;t touch a Lasan Mart Hub profile on the same number,
               which you delete from Hub itself.
             </p>
             <p>
@@ -283,8 +328,8 @@ export default function Privacy() {
                 {CONTACT.email}
               </a>{" "}
               from the address linked to your account, or call us, and we will
-              delete your contact details, requests and videos within 30 days.
-              We will confirm once it is done.
+              delete the same information within 30 days. We will confirm once
+              it is done.
             </p>
           </Sub>
 
@@ -298,7 +343,7 @@ export default function Privacy() {
           <Sub title="Location">
             <p>
               Location access is optional and only used when you set your
-              business address. You can decline it and type your address
+              business address or your Local listing&apos;s location. You can decline it and type your address
               instead, or revoke it in your phone&apos;s settings.
             </p>
           </Sub>
@@ -388,7 +433,8 @@ function Intro() {
         and email so our team can respond to the marketing requests you post. We
         verify your phone number so nobody else can see your requests. If you
         join Lasan Mart Hub, we also collect the profile details we need to send
-        you work. We do not sell your data, and you can delete it at any time.
+        you work. If you list your business in Local, its details and phone
+        number are public. We do not sell your data, and you can delete it at any time.
       </p>
     </div>
   );
